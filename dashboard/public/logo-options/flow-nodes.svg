@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">DataPulse — Flow Nodes</title>
+  <defs><linearGradient id="flow" x1="8" y1="51" x2="55" y2="14" gradientUnits="userSpaceOnUse"><stop stop-color="#8470A9"/><stop offset=".55" stop-color="#C18CAE"/><stop offset="1" stop-color="#E3BED7"/></linearGradient></defs>
+  <path d="M10 47c12 0 13-17 25-17 9 0 10-13 19-13" fill="none" stroke="url(#flow)" stroke-width="4.3" stroke-linecap="round"/>
+  <path d="M10 34c11 0 11-10 20-10M34 47c9 0 11-8 20-8" fill="none" stroke="#A881A7" stroke-opacity=".58" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="10" cy="47" r="4.4" fill="#A778A2"/><circle cx="35" cy="30" r="4.4" fill="#C996B9"/><circle cx="54" cy="17" r="4.4" fill="#F0D6E8"/>
+</svg>

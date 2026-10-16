@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">DataPulse — Orbit Pulse</title>
+  <defs><linearGradient id="orbit" x1="8" y1="55" x2="56" y2="8" gradientUnits="userSpaceOnUse"><stop stop-color="#9B6C9E"/><stop offset=".55" stop-color="#D9A8CB"/><stop offset="1" stop-color="#F3DDEB"/></linearGradient></defs>
+  <path d="M49.5 17.5A22 22 0 1 0 52 42" fill="none" stroke="url(#orbit)" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M11 33h11l5-10 8 19 6-9h12" fill="none" stroke="#F8EDF5" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="52" cy="33" r="3.5" fill="#D9A8CB"/>
+</svg>

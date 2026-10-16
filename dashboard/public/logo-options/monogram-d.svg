@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">DataPulse — Monogram D</title>
+  <defs><linearGradient id="monogram" x1="13" y1="52" x2="55" y2="12" gradientUnits="userSpaceOnUse"><stop stop-color="#8A648F"/><stop offset=".55" stop-color="#C492B5"/><stop offset="1" stop-color="#F1D5E8"/></linearGradient></defs>
+  <path d="M15 10h16c15 0 24 9 24 22S46 54 31 54H15V10Z" fill="none" stroke="url(#monogram)" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M15 32h10l4-8 7 16 5-8h8" fill="none" stroke="#F8EAF4" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

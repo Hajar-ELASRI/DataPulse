@@ -1,0 +1,14 @@
+event_id,event_type,event_ts,customer_id,product_id,product_name,category,region,quantity,unit_price,amount
+10000000-0000-0000-0000-000000000001,purchase,2026-10-01T09:10:00Z,C-1001,P-101,Atlas Runner,Footwear,Casablanca-Settat,1,89.00,89.00
+10000000-0000-0000-0000-000000000002,purchase,2026-10-01T10:25:00Z,C-1002,P-102,Casablanca Tote,Accessories,Rabat-Salé-Kénitra,2,42.00,84.00
+10000000-0000-0000-0000-000000000003,product_view,2026-10-01T11:00:00Z,C-1003,P-103,Rif Hoodie,Apparel,Marrakesh-Safi,1,65.00,0.00
+10000000-0000-0000-0000-000000000004,purchase,2026-10-02T08:45:00Z,C-1004,P-103,Rif Hoodie,Apparel,Tanger-Tétouan,1,65.00,65.00
+10000000-0000-0000-0000-000000000005,payment,2026-10-02T08:46:00Z,C-1004,P-103,Rif Hoodie,Apparel,Tanger-Tétouan,1,65.00,0.00
+10000000-0000-0000-0000-000000000006,purchase,2026-10-02T14:00:00Z,C-1005,P-104,Sahara Bottle,Home,Casablanca-Settat,3,28.00,84.00
+10000000-0000-0000-0000-000000000007,purchase,2026-10-03T12:30:00Z,C-1006,P-101,Atlas Runner,Footwear,Rabat-Salé-Kénitra,1,89.00,89.00
+10000000-0000-0000-0000-000000000008,inventory_update,2026-10-03T13:00:00Z,C-1007,P-104,Sahara Bottle,Home,Marrakesh-Safi,12,28.00,0.00
+10000000-0000-0000-0000-000000000009,purchase,2026-10-04T15:15:00Z,C-1008,P-102,Casablanca Tote,Accessories,Casablanca-Settat,1,42.00,42.00
+10000000-0000-0000-0000-000000000010,purchase,2026-10-04T16:40:00Z,C-1009,P-103,Rif Hoodie,Apparel,Tanger-Tétouan,2,65.00,130.00
+10000000-0000-0000-0000-000000000010,purchase,2026-10-04T16:40:00Z,C-1009,P-103,Rif Hoodie,Apparel,Tanger-Tétouan,2,65.00,130.00
+10000000-0000-0000-0000-000000000011,purchase,not-a-time,C-1010,P-101,Atlas Runner,Footwear,Rabat-Salé-Kénitra,1,89.00,89.00
+10000000-0000-0000-0000-000000000012,purchase,2026-10-05T09:05:00Z,C-1011,P-102,Casablanca Tote,Accessories,Marrakesh-Safi,1,invalid,42.00

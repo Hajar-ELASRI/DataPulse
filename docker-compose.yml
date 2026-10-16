@@ -1,0 +1,97 @@
+name: datapulse
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-datapulse}
+      POSTGRES_USER: ${POSTGRES_USER:-datapulse}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-datapulse}
+    ports: ["5433:5432"]
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  kafka:
+    image: apache/kafka:3.9.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  event-producer:
+    build: ./services
+    command: python -m app.producer
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    depends_on:
+      kafka: { condition: service_healthy }
+
+  event-consumer:
+    build: ./services
+    command: python -m app.consumer
+    environment:
+      DATABASE_URL: postgresql+psycopg://datapulse:${POSTGRES_PASSWORD:-datapulse}@postgres:5432/${POSTGRES_DB:-datapulse}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    depends_on:
+      postgres: { condition: service_healthy }
+      kafka: { condition: service_healthy }
+
+  api:
+    build: ./services
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    environment:
+      DATABASE_URL: postgresql+psycopg://datapulse:${POSTGRES_PASSWORD:-datapulse}@postgres:5432/${POSTGRES_DB:-datapulse}
+    ports: ["8001:8000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  dashboard:
+    build: ./dashboard
+    ports: ["5174:80"]
+    depends_on: [api]
+
+  spark:
+    image: apache/spark:3.5.4-python3
+    profiles: ["batch"]
+    working_dir: /opt/datapulse
+    volumes:
+      - ./:/opt/datapulse
+    entrypoint: ["/opt/spark/bin/spark-submit"]
+    command: ["--master", "local[*]", "pipelines/spark/historical_pipeline.py"]
+
+  airflow:
+    build: ./orchestration
+    profiles: ["orchestration"]
+    # Local Windows bind mounts need a single writer identity for Spark overwrite semantics.
+    user: "0:0"
+    command: standalone
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/datapulse/dags
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+    volumes:
+      - ./:/opt/datapulse
+      - airflow_home:/opt/airflow
+    ports: ["8082:8080"]
+
+volumes:
+  postgres_data:
+  airflow_home:

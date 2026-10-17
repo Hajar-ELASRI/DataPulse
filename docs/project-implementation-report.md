@@ -136,11 +136,11 @@ The intended UI address is `http://localhost:8082`.
 - The rebuilt dashboard responds with HTTP 200.
 - API filtering was exercised against live PostgreSQL data; for example, a `Footwear` filter returned the matching `Atlas Runner` product aggregate.
 - The generator now assigns an invocation-specific run ID to event UUID generation, preventing a producer restart from replaying an identical event-ID sequence.
+- The project was published to the private GitHub repository [Hajar-ELASRI/DataPulse](https://github.com/Hajar-ELASRI/DataPulse) on the `main` branch. The first GitHub Actions run exposed a Python import-path issue in the test command; changing it to `python -m pytest tests -q` produced a successful second run for both backend and dashboard jobs.
 
 ### Not yet verified
 
 - No screenshots have been created.
-- GitHub Actions has not run because the repository has not been pushed.
 
 ## How to run
 
